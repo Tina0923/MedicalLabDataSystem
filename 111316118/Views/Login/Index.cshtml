@@ -1,0 +1,45 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "登入";
+}
+<head>
+    <style>
+        .signin {
+            margin: 40px;
+            padding:15px;
+            width:50%;
+            background-color: #a9bbad95;
+            -webkit-box-shadow: 0px 0px 10px 2px rgba(0,0,0,0.16);
+            box-shadow: 0px 0px 10px 2px rgba(0,0,0,0.16);
+            -webkit-border-radius: 10px;
+            -moz-border-radius: 10px;
+            border-radius: 10px;
+        }
+
+        .control{
+            width:84%;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <form method="post" class="signin text-center" asp-controller="Login" asp-action="Choose" style="font-size:20px;">
+        <div>
+            <h2 style="margin:30px;margin-bottom:50px;">醫學檢驗資料管理系統</h2>
+            <div class="mb-3" style="margin:20px;">
+                帳號：<input id="Account" class="control mb-3" placeholder="請輸入帳號" type="text" /><br /><br />
+            </div>
+            <div class="mb-3" style="margin:20px;">
+                密碼：<input id="Password" class="control mb-3" placeholder="請輸入密碼" type="password" /><br /><br />
+            </div>@* 
+            <div class="mb-3">
+                <Label ID="Label3" runat="server" Text="帳號密碼錯誤!" class="text-danger" Visible="False"></Label>
+            </div> *@
+            <button runat="server" Text="登入" class="btn btn-primary  mb-3" style="width:90%; background-color:#4263a3; border:none; color:#e2b549;">登入</button>
+            <button runat="server" Text="取消" class="btn btn-secondary mb-3" style="width:90%; background-color:#e2b549; border:none; color:#4263a3;">取消</button>
+        </div>
+    </form>
+    </center>
+</body>

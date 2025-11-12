@@ -1,0 +1,69 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model _111316118.Models.Urinetest
+
+<h2>Create Urinetest</h2>
+
+<form asp-action="CreateUrinetest" method="post">
+    @* 隐藏的输入字段，用于传递 PatientId *@
+    <input type="hidden" asp-for="PatientId" value="@ViewBag.PatientId" />
+
+    <div class="form-group">
+        <label asp-for="TestDate" class="control-label">檢測日期</label>
+        <input asp-for="TestDate" class="form-control" />
+        <span asp-validation-for="TestDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Creatinine" class="control-label">肌酸酐(CRE)</label>
+        <input asp-for="Creatinine" class="form-control" />
+        <span asp-validation-for="Creatinine" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UricAcid" class="control-label">尿酸(UA)</label>
+        <input asp-for="UricAcid" class="form-control" />
+        <span asp-validation-for="UricAcid" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="BloodUreaNitrogen" class="control-label">血尿素氮(BUN)</label>
+        <input asp-for="BloodUreaNitrogen" class="form-control" />
+        <span asp-validation-for="BloodUreaNitrogen" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SGOT" class="control-label">SGOT</label>
+        <input asp-for="SGOT" class="form-control" />
+        <span asp-validation-for="SGOT" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SGPT" class="control-label">SGPT</label>
+        <input asp-for="SGPT" class="form-control" />
+        <span asp-validation-for="SGPT" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SexuallyTransmittedDisease" class="control-label">性相關疾病</label>
+        <input asp-for="SexuallyTransmittedDisease" class="form-control" />
+        <span asp-validation-for="SexuallyTransmittedDisease" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="新增 Urinetest" class="btn btn-primary" />
+    </div>
+</form>
+
+<div>
+    <a asp-action="Details" asp-controller="Patients" asp-route-id="@ViewBag.PatientId">Back to Patient Details</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

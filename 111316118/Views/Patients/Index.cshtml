@@ -1,0 +1,51 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<Patient>
+<h2>病患資料</h2>
+
+<p>
+    <a asp-action="Create">新增病患資料</a><br />
+    <a asp-action="FindPatient">查詢病患資料</a>
+</p>
+
+<table style="text-align:center;">
+    <thead>
+        <tr>
+            <th style="padding:30px;">生分證號</th>
+            <th style="padding:30px;">姓名</th>
+            <th style="padding:30px;">生日</th>
+            <th style="padding:30px;">生理性別</th>
+            <th style="padding:30px;">手機號碼</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PatientId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Birthday)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Gender)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PhoneNumber)
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.PatientId">詳細資料</a> |
+                    <a asp-action="Edit" asp-route-id="@item.PatientId">修改資料</a> |
+                    <a asp-action="Delete" asp-route-id="@item.PatientId">刪除資料</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

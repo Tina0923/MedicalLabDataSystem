@@ -1,0 +1,84 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model PatientSearchViewModel
+
+<h2>病患查詢</h2>
+
+<form method="post" asp-action="FindPatient">
+    <div>
+        <label>PatientId:</label>
+        <input type="text" name="patientId" />
+    </div>
+    <div>
+        <label>Name:</label>
+        <input type="text" name="name" />
+    </div>
+    <div>
+        <label>Birthday:</label>
+        <input type="text" name="birthday" />
+    </div>
+    <div>
+        <label>Gender:</label>
+        <input type="text" name="gender" />
+    </div>
+    <div>
+        <label>PhoneNumber:</label>
+        <input type="text" name="phoneNumber" />
+    </div>
+    <div>
+        <input type="submit" value="搜索" />
+    </div>
+</form>
+
+@if (Model.Patients != null && Model.Patients.Any())
+{
+    <table style="text-align:center;">
+        <thead>
+            <tr>
+                <th style="padding:30px;">生分證號</th>
+                <th style="padding:30px;">姓名</th>
+                <th style="padding:30px;">生日</th>
+                <th style="padding:30px;">生理性別</th>
+                <th style="padding:30px;">手機號碼</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Patients)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PatientId)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Birthday)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Gender)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PhoneNumber)
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.PatientId">詳細資料</a> |
+                        <a asp-action="Edit" asp-route-id="@item.PatientId">修改資料</a> |
+                        <a asp-action="Delete" asp-route-id="@item.PatientId">刪除資料</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>查無資料!</p>
+}
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

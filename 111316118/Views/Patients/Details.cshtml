@@ -1,0 +1,168 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!-- Views/Patients/Details.cshtml -->
+@model _111316118.Models.Patient
+<head>
+    <style>
+        th,td{
+            border: 1px dashed black;
+        }
+    </style>
+</head>
+<body style="text-align:center;">
+    <h2 style="padding-top:50px;">Patient Details</h2>
+    <div>
+        <center>
+            <table style="text-align:center;">
+                <thead>
+                    <tr>
+                        <th>姓名</th>
+                        <th>生日</th>
+                        <th style="padding:15px;">生理性別</th>
+                        <th>手機</th>
+                        <th>地址</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding:15px;">
+                            @Html.DisplayFor(model => model.Name)
+                        </td>
+                        <td style="padding:15px;">
+                            @Html.DisplayFor(model => model.Birthday)
+                        </td>
+                        <td style="padding:15px;">
+                            @Html.DisplayFor(model => model.Gender)
+                        </td>
+                        <td style="padding:15px;">
+                            @Html.DisplayFor(model => model.PhoneNumber)
+                        </td>
+                        <td style="padding:15px;">
+                            @Html.DisplayFor(model => model.Address)
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </center>
+    </div>
+    <br /><hr />
+    <h2>Bloodtests</h2>
+    <p>
+        <a asp-action="CreateBloodtest" asp-controller="Bloodtests" asp-route-patientId="@Model.PatientId">新增 Bloodtest</a>
+    </p>
+    <div>
+        <center>
+            <table style="text-align:center;">
+                <thead>
+                    <tr>
+                        <th style="padding:15px;">檢測日期</th>
+                        <th style="padding:15px;">飯前血糖</th>
+                        <th style="padding:15px;">收縮壓</th>
+                        <th style="padding:15px;">舒張壓</th>
+                        <th style="padding:15px;">血色素</th>
+                        <th style="padding:15px;">白血球(WBC)</th>
+                        <th style="padding:15px;">紅血球(RBC)</th>
+                        <th style="padding:15px;">血小板(PLT)</th>
+                        <th style="padding:15px;">平均血球容積(MCV)</th>
+                        <th style="padding:15px;">血球容積比(Hct)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var bloodtest in Model.Bloodtests)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => bloodtest.TestDate)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => bloodtest.GlucoseLevel)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => bloodtest.SystolicPressure)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => bloodtest.DiastolicPressure)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => bloodtest.Hemoglobin)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => bloodtest.WhiteBloodCellCount)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => bloodtest.RedBloodCellCount)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => bloodtest.PlateletCount)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => bloodtest.MeanCorpuscularVolume)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => bloodtest.Hematocrit)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </center>
+    </div>
+    <br /><hr />
+
+    <h2>Urinetests</h2>
+    <p>
+        <a asp-action="CreateUrinetest" asp-controller="Urinetests" asp-route-patientId="@Model.PatientId">新增 Urinetest</a>
+    </p>
+    <div>
+        <center>
+            <table style="text-align:center;">
+                <thead>
+                    <tr>
+                        <th style="padding:15px;">檢測日期</th>
+                        <th style="padding:15px;">肌酸酐(CRE)</th>
+                        <th style="padding:15px;">尿酸(UA)</th>
+                        <th style="padding:15px;">血尿素氮(BUN)</th>
+                        <th style="padding:15px;">SGOT</th>
+                        <th style="padding:15px;">SGPT</th>
+                        <th style="padding:15px;">性相關疾病</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var urinetest in Model.Urinetests)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => urinetest.TestDate)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => urinetest.Creatinine)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => urinetest.UricAcid)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => urinetest.BloodUreaNitrogen)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => urinetest.SGOT)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => urinetest.SGPT)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => urinetest.SexuallyTransmittedDisease)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </center>
+    </div>
+
+    <p>
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+</body>

@@ -1,0 +1,87 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!-- Views/Bloodtests/CreateBloodtest.cshtml -->
+@model _111316118.Models.Bloodtest
+
+<h2>Create Bloodtest</h2>
+
+<form asp-action="CreateBloodtest" method="post">
+    <input type="hidden" asp-for="PatientId" value="@ViewBag.PatientId" />
+
+    <div class="form-group">
+        <label asp-for="TestDate" class="control-label">檢測日期</label>
+        <input asp-for="TestDate" class="form-control" />
+        <span asp-validation-for="TestDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="GlucoseLevel" class="control-label">飯前血糖</label>
+        <input asp-for="GlucoseLevel" class="form-control" />
+        <span asp-validation-for="GlucoseLevel" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SystolicPressure" class="control-label">收縮壓</label>
+        <input asp-for="SystolicPressure" class="form-control" />
+        <span asp-validation-for="SystolicPressure" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DiastolicPressure" class="control-label">舒張壓</label>
+        <input asp-for="DiastolicPressure" class="form-control" />
+        <span asp-validation-for="DiastolicPressure" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Hemoglobin" class="control-label">血色素</label>
+        <input asp-for="Hemoglobin" class="form-control" />
+        <span asp-validation-for="Hemoglobin" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="WhiteBloodCellCount" class="control-label">白血球(WBC)</label>
+        <input asp-for="WhiteBloodCellCount" class="form-control" />
+        <span asp-validation-for="WhiteBloodCellCount" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="RedBloodCellCount" class="control-label">紅血球(RBC)</label>
+        <input asp-for="RedBloodCellCount" class="form-control" />
+        <span asp-validation-for="RedBloodCellCount" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PlateletCount" class="control-label">血小板(PLT)</label>
+        <input asp-for="PlateletCount" class="form-control" />
+        <span asp-validation-for="PlateletCount" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MeanCorpuscularVolume" class="control-label">平均血球容積(MCV)</label>
+        <input asp-for="MeanCorpuscularVolume" class="form-control" />
+        <span asp-validation-for="MeanCorpuscularVolume" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Hematocrit" class="control-label">血球容積比(Hct)</label>
+        <input asp-for="Hematocrit" class="form-control" />
+        <span asp-validation-for="Hematocrit" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="新增 Bloodtest" class="btn btn-primary" />
+    </div>
+</form>
+
+<div>
+    <a asp-action="Details" asp-controller="Patients" asp-route-id="@ViewBag.PatientId">Back to Patient Details</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
